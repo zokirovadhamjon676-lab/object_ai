@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Object AI Vision Pro</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="page">
+    <aside class="sidebar">
+      <div class="eyebrow">AI + OBJECT VISION</div>
+      <h1>Obyektni aniqlash, sanash va videoda kuzatish</h1>
+      <p class="subtitle">
+        Rasm, video va kamera orqali obyektlarni aniqlaydigan professional platforma.
+        YuNet bilan face detection ham qo‘shilgan.
+      </p>
+
+      <div class="status-card">
+        <div class="status-title">Model holati</div>
+        <div id="modelInfo" class="status-text">Model ma'lumoti yuklanmoqda...</div>
+      </div>
+
+      <label class="upload-box" for="fileInput">
+        <input id="fileInput" type="file" accept="image/*,video/*" hidden>
+        <div class="upload-title">Rasm yoki video yuklash</div>
+        <div id="fileMeta" class="upload-meta">Hech qanday fayl tanlanmagan</div>
+      </label>
+
+      <div class="button-grid">
+        <button id="uploadBtn" class="btn btn-secondary">1. Faylni yuklash</button>
+        <button id="detectBtn" class="btn btn-primary">2. Aniqlashni boshlash</button>
+        <button id="cameraStartBtn" class="btn btn-secondary">Kamerani yoqish</button>
+        <button id="cameraPauseBtn" class="btn btn-secondary">Pause</button>
+        <button id="cameraResumeBtn" class="btn btn-secondary">Davom ettirish</button>
+        <button id="cameraStopBtn" class="btn btn-danger">Kamerani o‘chirish</button>
+        <button id="trackingBtn" class="btn btn-outline">Tracking: ON</button>
+      </div>
+
+      <div class="capabilities">
+        <h3>Loyiha imkoniyatlari</h3>
+        <ul>
+          <li>Real-time obyekt aniqlash</li>
+          <li>Obyektlarni sanash</li>
+          <li>Videoda obyektni kuzatish</li>
+          <li>YuNet ONNX bilan face detection</li>
+          <li>Original video preview + natija stream</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <div class="topbar">
+        <div id="stageTitle">Preview</div>
+        <div id="notice" class="notice">Tayyor</div>
+      </div>
+
+      <div class="progress-wrap hidden" id="progressWrap">
+        <div class="progress-label"><span id="progressText">0%</span></div>
+        <div class="progress-bar"><div id="progressFill"></div></div>
+      </div>
+
+      <div class="viewer-card">
+        <div class="viewer-tabs">
+          <button class="tab active" data-tab="original">Original</button>
+          <button class="tab" data-tab="result">Natija</button>
+          <a id="downloadLink" class="download-link hidden" href="#" download>Natijani yuklab olish</a>
+        </div>
+
+        <div class="viewer">
+          <div id="originalPane" class="pane active">
+            <img id="originalImage" class="media hidden" alt="original image">
+            <video id="originalVideo" class="media hidden" controls playsinline></video>
+            <div id="originalPlaceholder" class="placeholder">Bu yerda yuklangan fayl ko‘rinadi</div>
+          </div>
+
+          <div id="resultPane" class="pane">
+            <img id="resultImage" class="media hidden" alt="result image">
+            <img id="resultVideoStream" class="media hidden" alt="result video stream">
+            <img id="cameraStream" class="media hidden" alt="camera stream">
+            <div id="resultPlaceholder" class="placeholder">Natija shu yerda chiqadi</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <h3>Natija xulosasi</h3>
+        <pre id="summaryBox">Hali natija yo‘q.</pre>
+      </div>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+path: ./dataset
+train: images/train
+val: images/val
+
+names:
+  0: person
+  1: box
+  2: bottle
+  3: phone
